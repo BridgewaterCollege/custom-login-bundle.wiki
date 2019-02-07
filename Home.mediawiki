@@ -16,6 +16,7 @@ composer require bridgewatercollege/custom-login-bundle
 </pre>
 
 Once installed you need to do a few manual configurations first to get started. 
+
 '''1.''' Add sp_name to the parameters in config/services.yaml
 <pre>
 # sp_name is the default-sp "name" for your service provider when using simplesamlphp
