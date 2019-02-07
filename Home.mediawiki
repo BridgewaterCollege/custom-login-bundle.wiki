@@ -1,0 +1,9 @@
+The BC Custom Login Bundle is meant to allow easy set-up of local, saml2, oauth, or ldap based login/authentication in a Symfony application. The 1.0.* Pre-Release version of the application focuses on the integration and set-up of the saml2 portion of this bundle using simplesamlphp as the backbone.
+
+= Initial Set-up and Configuration: =
+To get started you need to run the following command and edit your composer.json file from within your Symfony application. As of 2/7/19 a dependency in simplesamlphp 1.17.0-rc3 is still in "devel". To get the latest version of simplesamlphp to install at this time you need to change the min-stability of your project for the time being.
+
+<pre>
+"minimum-stability" : "dev",
+"prefer-stable" : true
+</pre>
