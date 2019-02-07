@@ -13,3 +13,11 @@ Otherwise just run the following from your project's root directory to install t
 <pre>
 composer require bridgewatercollege/custom-login-bundle
 </pre>
+
+Once installed you need to do a few manual configurations first to get started. 
+1. Add sp_name to the parameters in config/services.yaml
+<pre>
+parameters:
+    locale: 'en'
+    sp_name: default-sp
+</pre>
