@@ -23,3 +23,13 @@ parameters:
     locale: 'en'
     sp_name: default-sp
 </pre>
+
+
+2. Next you need to actually enable the bundle as it's not configured to auto-enable with symfony flex just yet (plans to in a future release).
+
+3. Run a database migration in symfony to get the initial database structure into the system.
+<pre>
+php bin/console make:migration
+
+php bin/console doctrine:migrations:migrate
+</pre>
