@@ -16,7 +16,7 @@ composer require bridgewatercollege/custom-login-bundle
 </pre>
 
 Once installed you need to do a few manual configurations first to get started. 
-1. Add sp_name to the parameters in config/services.yaml
+'''1.''' Add sp_name to the parameters in config/services.yaml
 <pre>
 # sp_name is the default-sp "name" for your service provider when using simplesamlphp
 parameters:
@@ -25,9 +25,9 @@ parameters:
 </pre>
 
 
-2. Next you need to actually enable the bundle as it's not configured to auto-enable with symfony flex just yet (plans to in a future release).
+'''2.''' Next you need to actually enable the bundle as it's not configured to auto-enable with symfony flex just yet (plans to in a future release).
 
-3. Run a database migration in symfony to get the initial database structure into the system.
+'''3.''' Run a database migration in symfony to get the initial database structure into the system.
 <pre>
 php bin/console make:migration
 
