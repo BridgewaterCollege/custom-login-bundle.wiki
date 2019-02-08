@@ -34,3 +34,41 @@ php bin/console make:migration
 
 php bin/console doctrine:migrations:migrate
 </pre>
+
+'''4.''' Now you need to create/modify some of the core app config files to make sure everything the bundle needs to be configured is configured.
+* ../config/routes.yaml
+<pre>
+_bridgewater_college_custom_login:
+    resource: '@BridgewaterCollegeCustomLoginBundle/Resources/config/routes.xml'
+</pre>
+
+* ../config/packages/security.yaml
+<pre>
+security:
+    # https://symfony.com/doc/current/security.html#where-do-users-come-from-user-providers
+    providers:
+        tw_user_provider:
+            entity:
+                class: BridgewaterCollege\Bundle\CustomLoginBundle\Entity\User
+                property: username
+    encoders:
+        BridgewaterCollege\Bundle\CustomLoginBundle\Entity\User: bcrypt
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+        main:
+            anonymous: ~
+            guard:
+                provider: tw_user_provider
+                authenticators:
+                    - bridgewater_college_custom_login.login_form_authenticator
+                    - bridgewater_college_custom_login.login_saml_authenticator
+                entry_point: bridgewater_college_custom_login.login_form_authenticator
+    # Easy way to control access for large sections of your site
+    # Note: Only the *first* access control that matches will be used
+    access_control:
+        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }
+        - { path: ^/secure, roles: [ROLE_USER, ROLE_SUPER_USER]}
+</pre>
