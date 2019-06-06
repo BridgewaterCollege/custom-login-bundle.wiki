@@ -88,3 +88,13 @@ security:
 <pre>
 php bin/console custom-login:create-simplesamlphp-config-files
 </pre>
+
+'''2.''' We have to configure the following files for a basic service provider set-up. 
+* config/config.php
+* config/authsource.php
+* metadata/saml20-idp-remote.php
+
+'''3.''' Copy the files over too the actual vendor directory to be picked up by simplesamlphp
+<pre>
+php bin/console custom-login:update-simplesamlphp-config
+</pre>
