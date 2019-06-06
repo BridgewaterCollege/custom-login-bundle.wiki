@@ -81,3 +81,10 @@ security:
         - { path: ^/login, roles: IS_AUTHENTICATED_ANONYMOUSLY }
         - { path: ^/secure, roles: [ROLE_USER, ROLE_SUPER_USER]}
 </pre>
+
+== SAML 2.0 Configuration: ==
+* Documentation on configuring SimplesamlPHP: https://simplesamlphp.org/docs/stable/
+'''1.''' We need to configure SimplesamlPHP if we're going to use it as a service provider (SP). For our purposes there is a Symfony console command that can be run to generate the SimplesamlPHP files from SimplesamlPHP's source. This will place a copy of the files into our project's workspace in Symfony. 
+<pre>
+php bin/console custom-login:create-simplesamlphp-config-files
+</pre>
